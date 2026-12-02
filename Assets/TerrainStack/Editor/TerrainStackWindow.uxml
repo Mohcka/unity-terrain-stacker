@@ -1,0 +1,143 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="TerrainStackWindow.uss" />
+    <ui:VisualElement class="ts-root">
+        <ui:VisualElement class="ts-tabs">
+            <ui:Button name="tabHeight" text="Height" class="ts-tab ts-tab--on" />
+            <ui:Button name="tabTexture" text="Texture" class="ts-tab" />
+            <ui:Button name="tabObjects" text="Objects" tooltip="Not built yet" class="ts-tab" />
+            <ui:Button name="tabPaths" text="Paths" tooltip="Trails drawn onto the terrain: flattened, painted and kept clear of trees" class="ts-tab" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="terrainLine" class="ts-terrain">
+            <ui:Label name="terrainLabel" class="ts-terrain__label" />
+            <ui:FloatField name="groundField" label="Ground" tooltip="World height of the bare ground before any stamp." class="ts-ground" />
+        </ui:VisualElement>
+
+        <ui:ScrollView class="ts-scroll">
+            <ui:VisualElement name="setupCard" class="ts-card">
+                <ui:Label text="Start a terrain" class="ts-card__title" />
+                <ui:Label text="This scene has no terrain stack yet. Create a flat terrain and the stack that drives it, then add heightmaps." class="ts-hint" />
+                <ui:FloatField name="setupSize" label="Size (m)" value="1024" />
+                <ui:FloatField name="setupHeight" label="Height (m)" value="600" tooltip="The full height range of the terrain." />
+                <ui:FloatField name="setupDepth" label="Depth (m)" value="100" tooltip="How far the terrain reaches below ground level, for carving down." />
+                <ui:DropdownField name="setupResolution" label="Resolution" />
+                <ui:Toggle name="setupSun" label="Add a sun" value="true" tooltip="Add a directional light if the scene has none." />
+                <ui:Button name="createButton" text="Create terrain" class="ts-primary" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="heightTab">
+            <ui:VisualElement name="libraryCard" class="ts-card">
+                <ui:VisualElement class="ts-card__head">
+                    <ui:Label text="Heightmaps" class="ts-card__title" />
+                    <ui:Label name="libraryCount" class="ts-card__note" />
+                </ui:VisualElement>
+                <ui:TextField name="librarySearch" class="ts-search" />
+                <ui:ScrollView name="libraryScroll" class="ts-library">
+                    <ui:VisualElement name="libraryGrid" class="ts-grid" />
+                </ui:ScrollView>
+                <ui:Label name="libraryHint" text="Click to add where the Scene view is looking, or drag onto the terrain." class="ts-hint" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="stackCard" class="ts-card">
+                <ui:VisualElement class="ts-card__head">
+                    <ui:Label text="Stack" class="ts-card__title" />
+                    <ui:Label text="applied top to bottom" class="ts-card__note" />
+                    <ui:Button name="newSculptButton" text="+ Sculpt layer" tooltip="Add an empty sculpt layer at the end of the stack and sculpt into it with Unity's terrain brushes. Sculpting with no layer makes one by itself." class="ts-head-button" />
+                    <ui:Button name="newNoiseButton" text="+ Noise" tooltip="Add a noise stamp (procedural rolling ground) where the Scene view is looking, with its noise shown on the terrain. Tune it in the selected stamp card or the Scene view's Noise Stamp panel." class="ts-head-button ts-head-button--next" />
+                </ui:VisualElement>
+                <ui:Label name="stackEmpty" text="No stamps yet. Pick a heightmap above, or sculpt the terrain with Unity's brushes." class="ts-hint" />
+                <ui:ListView name="stackList" class="ts-list" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="stampCard" class="ts-card">
+                <ui:VisualElement class="ts-card__head">
+                    <ui:Label name="stampTitle" class="ts-card__title" />
+                    <ui:Label text="selected stamp" class="ts-card__note" />
+                </ui:VisualElement>
+                <ui:VisualElement name="stampFields" />
+            </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="textureTab">
+                <ui:VisualElement name="layerCard" class="ts-card">
+                    <ui:TextField name="layerSearch" class="ts-search" />
+                    <ui:VisualElement class="ts-card__head">
+                        <ui:Label text="Presets" class="ts-card__title" />
+                        <ui:Label name="presetCount" class="ts-card__note" />
+                        <ui:Button name="newGroupButton" text="+ New group" tooltip="Add an empty texture group. With texture stamps selected, they go into it." class="ts-head-button" />
+                    </ui:VisualElement>
+                    <ui:ScrollView class="ts-library ts-library--presets">
+                        <ui:VisualElement name="presetGrid" class="ts-grid" />
+                    </ui:ScrollView>
+                    <ui:VisualElement class="ts-card__head ts-card__head--sub">
+                        <ui:Label text="Layers" class="ts-card__title" />
+                        <ui:Label name="layerCount" class="ts-card__note" />
+                    </ui:VisualElement>
+                    <ui:ScrollView class="ts-library">
+                        <ui:VisualElement name="layerGrid" class="ts-grid" />
+                    </ui:ScrollView>
+                    <ui:Label name="layerTarget" class="ts-hint" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="textureStackCard" class="ts-card">
+                    <ui:VisualElement class="ts-card__head">
+                        <ui:Label text="Texture stack" class="ts-card__title" />
+                        <ui:Label text="later ones go over earlier ones" class="ts-card__note" />
+                    </ui:VisualElement>
+                    <uie:ObjectField name="baseLayerField" label="Base" tooltip="The layer on the bare ground, under every stamp. Empty: the first stamp's layer." />
+                    <ui:Label name="textureEmpty" text="No texture stamps yet. Pick a preset or a layer above." class="ts-hint" />
+                    <ui:TreeView name="textureTree" class="ts-list" />
+                    <ui:Label name="layerWarning" class="ts-hint ts-warning" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="textureCard" class="ts-card">
+                    <ui:VisualElement class="ts-card__head">
+                        <ui:Label name="textureTitle" class="ts-card__title" />
+                        <ui:Label name="textureNote" text="selected stamp" class="ts-card__note" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="textureFields" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="objectsTab">
+                <ui:VisualElement name="scatterLibraryCard" class="ts-card">
+                    <ui:VisualElement class="ts-card__head">
+                        <ui:Label text="Trees and props" class="ts-card__title" />
+                        <ui:Label name="scatterLibraryCount" class="ts-card__note" />
+                    </ui:VisualElement>
+                    <ui:TextField name="scatterSearch" class="ts-search" />
+                    <ui:ScrollView class="ts-library">
+                        <ui:VisualElement name="scatterGrid" class="ts-grid" />
+                    </ui:ScrollView>
+                    <ui:Label name="scatterTarget" class="ts-hint" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="scatterStackCard" class="ts-card">
+                    <ui:VisualElement class="ts-card__head">
+                        <ui:Label text="Scatters" class="ts-card__title" />
+                        <ui:Label text="run after the terrain is shaped and painted" class="ts-card__note" />
+                    </ui:VisualElement>
+                    <ui:Label name="scatterEmpty" text="No scatters yet. Pick a tree above." class="ts-hint" />
+                    <ui:ListView name="scatterList" class="ts-list" />
+                    <ui:Label name="scatterWarning" class="ts-hint ts-warning" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="scatterCard" class="ts-card">
+                    <ui:VisualElement class="ts-card__head">
+                        <ui:Label name="scatterTitle" class="ts-card__title" />
+                        <ui:Label name="scatterNote" text="selected scatter" class="ts-card__note" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="scatterFields" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="pathsTab" />
+        </ui:ScrollView>
+
+        <ui:VisualElement class="ts-foot">
+            <ui:Label name="statusLabel" class="ts-status" />
+            <ui:Toggle name="autoToggle" label="Auto" tooltip="Rebuild the terrain as soon as a stamp changes." class="ts-auto" />
+            <ui:Button name="rebuildButton" text="Rebuild" class="ts-primary ts-primary--small" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

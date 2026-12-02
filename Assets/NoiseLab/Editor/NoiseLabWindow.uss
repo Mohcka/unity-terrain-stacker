@@ -1,0 +1,95 @@
+.nl-root {
+    flex-direction: row;
+    flex-grow: 1;
+}
+
+.nl-left {
+    flex-grow: 1;
+    flex-direction: column;
+    padding: 6px;
+    min-width: 200px;
+}
+
+.nl-bar {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    margin-bottom: 6px;
+}
+
+.nl-bar > Button {
+    height: 22px;
+}
+
+.nl-play {
+    min-width: 64px;
+    -unity-font-style: bold;
+}
+
+.nl-playing {
+    background-color: rgb(46, 110, 72);
+    color: rgb(230, 255, 236);
+}
+
+.nl-time {
+    margin-left: 8px;
+    color: rgb(170, 170, 170);
+    -unity-font-style: italic;
+}
+
+.nl-view-area {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.nl-view {
+    flex-shrink: 0;
+    border-width: 1px;
+    border-color: rgb(25, 25, 25);
+    background-color: rgb(0, 0, 0);
+}
+
+.nl-status {
+    flex-shrink: 0;
+    margin-top: 4px;
+    color: rgb(150, 150, 150);
+    font-size: 11px;
+    white-space: normal;
+}
+
+.nl-controls {
+    width: 340px;
+    flex-shrink: 0;
+    border-left-width: 1px;
+    border-left-color: rgb(30, 30, 30);
+    padding: 4px 6px 8px 2px;
+}
+
+.nl-section {
+    margin-bottom: 4px;
+}
+
+.nl-section > Toggle {
+    -unity-font-style: bold;
+}
+
+.nl-presets {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.nl-presets > Button {
+    margin: 2px;
+    min-width: 70px;
+}
+
+.nl-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.nl-grow {
+    flex-grow: 1;
+}
