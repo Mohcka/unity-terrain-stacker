@@ -372,7 +372,7 @@ public static class TerrainStackDetails
     /// <summary>Scatters that would make the same prototype share one.</summary>
     private static string Key(DetailScatter s)
     {
-        string guid = s.prefab != null && AssetDatabase.TryGetGUIDAndLocalFileIdentifier(s.prefab, out string g, out long _) ? g : s.prefab != null ? s.prefab.GetInstanceID().ToString() : "";
+        string guid = s.prefab != null && AssetDatabase.TryGetGUIDAndLocalFileIdentifier(s.prefab, out string g, out long _) ? g : s.prefab != null ? s.prefab.GetHashCode().ToString() : "";
         return string.Join("|", guid, s.density, s.width.x, s.width.y, s.height.x, s.height.y, s.noiseSpread, s.alignToGround, s.seed);
     }
 

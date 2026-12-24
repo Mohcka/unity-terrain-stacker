@@ -114,9 +114,9 @@ public class TerrainStackPathTab
         var hash = new HashCode();
         foreach (PathStamp p in m_Paths)
         {
-            hash.Add(p.GetInstanceID()); hash.Add(p.name); hash.Add(p.isActiveAndEnabled); hash.Add(p.width);
-            hash.Add(p.layer != null ? p.layer.GetInstanceID() : 0);
-            hash.Add(p.embankmentLayer != null ? p.embankmentLayer.GetInstanceID() : 0);
+            hash.Add(p.GetHashCode()); hash.Add(p.name); hash.Add(p.isActiveAndEnabled); hash.Add(p.width);
+            hash.Add(p.layer != null ? p.layer.GetHashCode() : 0);
+            hash.Add(p.embankmentLayer != null ? p.embankmentLayer.GetHashCode() : 0);
         }
         int signature = hash.ToHashCode();
         if (signature != m_Signature)

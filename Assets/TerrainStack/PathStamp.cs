@@ -100,8 +100,8 @@ public class PathStamp : TerrainStamp
             foreach (Vector3 p in s.points) hash.Add(p.y);
         }
         hash.Add(width); hash.Add(shapeHeight); hash.Add(heightOffset); hash.Add(heightFalloff);
-        hash.Add(layer != null ? layer.GetInstanceID() : 0); hash.Add(textureFalloff);
-        hash.Add(embankmentLayer != null ? embankmentLayer.GetInstanceID() : 0); hash.Add(embankmentWidth); hash.Add(noise);
+        hash.Add(layer != null ? layer.GetHashCode() : 0); hash.Add(textureFalloff);
+        hash.Add(embankmentLayer != null ? embankmentLayer.GetHashCode() : 0); hash.Add(embankmentWidth); hash.Add(noise);
         hash.Add(clearTrees); hash.Add(clearMargin); hash.Add(clearFalloff);
         return hash.ToHashCode();
     }

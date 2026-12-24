@@ -230,14 +230,14 @@ public class TerrainStackWindow : EditorWindow
         var hash = new HashCode();
         foreach (HeightStamp s in m_Scratch)
         {
-            hash.Add(s.GetInstanceID());
+            hash.Add(s.GetHashCode());
             hash.Add(s.name);
             hash.Add((int)s.mode);
             hash.Add(s.isActiveAndEnabled);
-            hash.Add(s.heightmap != null ? s.heightmap.GetInstanceID() : 0);
+            hash.Add(s.heightmap != null ? s.heightmap.GetHashCode() : 0);
             hash.Add(s is NoiseStamp n && !n.shapeTerrain);
         }
-        hash.Add(m_Stack.sculptTarget != null ? m_Stack.sculptTarget.GetInstanceID() : 0);
+        hash.Add(m_Stack.sculptTarget != null ? m_Stack.sculptTarget.GetHashCode() : 0);
         int signature = hash.ToHashCode();
         if (signature != m_ListSignature || m_Stamps.Count != m_Scratch.Count)
         {

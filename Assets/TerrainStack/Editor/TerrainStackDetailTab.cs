@@ -186,8 +186,8 @@ public class TerrainStackDetailTab
         var hash = new HashCode();
         foreach (DetailScatter s in m_Scratch)
         {
-            hash.Add(s.GetInstanceID()); hash.Add(s.name); hash.Add(s.isActiveAndEnabled); hash.Add((int)s.area); hash.Add(s.UsesSpline);
-            hash.Add(s.prefab != null ? s.prefab.GetInstanceID() : 0); hash.Add(s.placed);
+            hash.Add(s.GetHashCode()); hash.Add(s.name); hash.Add(s.isActiveAndEnabled); hash.Add((int)s.area); hash.Add(s.UsesSpline);
+            hash.Add(s.prefab != null ? s.prefab.GetHashCode() : 0); hash.Add(s.placed);
         }
         int signature = hash.ToHashCode();
         if (signature != m_ListSignature || m_Scatters.Count != m_Scratch.Count)

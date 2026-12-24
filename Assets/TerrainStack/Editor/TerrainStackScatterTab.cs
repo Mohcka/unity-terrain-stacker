@@ -124,7 +124,7 @@ public class TerrainStackScatterTab
         var hash = new HashCode();
         foreach (TreeScatter s in m_Scratch)
         {
-            hash.Add(s.GetInstanceID());
+            hash.Add(s.GetHashCode());
             hash.Add(s.name);
             hash.Add(s.isActiveAndEnabled);
             hash.Add((int)s.area);
@@ -132,7 +132,7 @@ public class TerrainStackScatterTab
             hash.Add(s.UsesSpline && s.spline.closed);
             hash.Add((int)s.clearTrees);
             hash.Add(s.items.Count);
-            hash.Add(s.items.Count > 0 && s.items[0].prefab != null ? s.items[0].prefab.GetInstanceID() : 0);
+            hash.Add(s.items.Count > 0 && s.items[0].prefab != null ? s.items[0].prefab.GetHashCode() : 0);
             int placed = s.placed;
             hash.Add(placed);
         }

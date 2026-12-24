@@ -248,12 +248,12 @@ public class TextureGroupView : VisualElement
         var hash = new HashCode();
         foreach (TerrainStamp item in items)
         {
-            hash.Add(item.GetInstanceID());
+            hash.Add(item.GetHashCode());
             hash.Add(item.name);
             hash.Add(item.isActiveAndEnabled);
             if (item is TextureStamp s)
             {
-                hash.Add(s.layer != null ? s.layer.GetInstanceID() : 0);
+                hash.Add(s.layer != null ? s.layer.GetHashCode() : 0);
                 hash.Add((int)s.area);
                 hash.Add(s.heightFilter);
                 hash.Add(s.slopeFilter);
