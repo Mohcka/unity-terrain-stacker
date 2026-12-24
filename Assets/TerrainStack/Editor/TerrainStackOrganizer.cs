@@ -85,7 +85,7 @@ public static class TerrainStackOrganizer
                 go.tag = "EditorOnly";
                 EditorSceneManager.MarkSceneDirty(go.scene);
             }
-            else if (s_Warned.Add(go.GetInstanceID()))
+            else if (s_Warned.Add(go.GetHashCode()))
                 Debug.LogWarning($"Terrain Stack: '{go.name}' holds a stamp outside the stack but also other things, so it cannot be tagged EditorOnly and the stamp would ship. Put the stamp on its own child object.", go);
         }
     }

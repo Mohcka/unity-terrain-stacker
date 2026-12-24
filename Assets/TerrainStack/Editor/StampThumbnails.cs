@@ -20,7 +20,7 @@ public static class StampThumbnails
     /// <summary>The thumbnail for a heightmap; null gives the flat pad's.</summary>
     public static Texture2D Get(Texture2D heightmap)
     {
-        int key = heightmap != null ? heightmap.GetInstanceID() : 0;
+        int key = heightmap != null ? heightmap.GetHashCode() : 0;
         if (s_Cache.TryGetValue(key, out Texture2D cached) && cached != null) return cached;
 
         if (s_Material == null)

@@ -115,18 +115,18 @@ public class TerrainStackTextureTab
         var hash = new HashCode();
         foreach (TerrainStamp item in m_Scratch)
         {
-            hash.Add(item.GetInstanceID());
+            hash.Add(item.GetHashCode());
             hash.Add(item.name);
             hash.Add(item.isActiveAndEnabled);
             Transform parent = TerrainStackSetup.LogicalParent(item);
-            hash.Add(parent != null ? parent.GetInstanceID() : 0);
+            hash.Add(parent != null ? parent.GetHashCode() : 0);
             if (item is TextureStamp s)
             {
                 hash.Add((int)s.area);
                 hash.Add(s.heightFilter);
                 hash.Add(s.slopeFilter);
                 hash.Add(s.noise);
-                hash.Add(s.layer != null ? s.layer.GetInstanceID() : 0);
+                hash.Add(s.layer != null ? s.layer.GetHashCode() : 0);
             }
             else if (item is TextureGroup g)
             {
@@ -144,7 +144,7 @@ public class TerrainStackTextureTab
             // Groups show open, except the ones the user closed.
             m_Syncing = true;
             foreach (TerrainStamp item in m_Scratch)
-                if (item is TextureGroup && !m_Collapsed.Contains(item.GetInstanceID())) m_Tree.ExpandItem(item.GetInstanceID());
+                if (item is TextureGroup && !m_Collapsed.Contains(item.GetHashCode())) m_Tree.ExpandItem(item.GetHashCode());
             m_Syncing = false;
             TerrainStackWindow.Show(m_Empty, m_ItemCount == 0);
             TerrainStackWindow.Show(m_Tree, m_ItemCount > 0);
@@ -164,13 +164,13 @@ public class TerrainStackTextureTab
             BuildCard();
         }
         m_Syncing = true;
-        int id = m_Selected != null ? m_Selected.GetInstanceID() : 0;
+        int id = m_Selected != null ? m_Selected.GetHashCode() : 0;
         if (!m_Tree.selectedIds.SequenceEqual(m_Selected != null ? new[] { id } : Array.Empty<int>()))
         {
             if (m_Selected != null)
             {
                 for (Transform t = m_Selected.transform.parent; t != null && t != stack.transform; t = t.parent)
-                    if (t.TryGetComponent(out TextureGroup owner) && m_Collapsed.Remove(owner.GetInstanceID())) m_Tree.ExpandItem(owner.GetInstanceID());
+                    if (t.TryGetComponent(out TextureGroup owner) && m_Collapsed.Remove(owner.GetHashCode())) m_Tree.ExpandItem(owner.GetHashCode());
                 m_Tree.SetSelectionByIdWithoutNotify(new[] { id });
             }
             else m_Tree.ClearSelection();
@@ -400,7 +400,7 @@ public class TerrainStackTextureTab
         foreach (TerrainStamp item in TerrainStackSetup.TextureItems(parent))
         {
             List<TreeViewItemData<TerrainStamp>> children = item is TextureGroup ? TreeItems(item.transform) : null;
-            items.Add(new TreeViewItemData<TerrainStamp>(item.GetInstanceID(), item, children));
+            items.Add(new TreeViewItemData<TerrainStamp>(item.GetHashCode(), item, children));
         }
         return items;
     }

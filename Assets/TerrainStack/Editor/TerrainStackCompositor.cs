@@ -94,7 +94,7 @@ public static class TerrainStackCompositor
                 if (stack == null) { TerrainStack.Active.RemoveAt(i); continue; }
                 if (!stack.autoUpdate) continue;
                 int print = Fingerprint(stack);
-                int id = stack.GetInstanceID();
+                int id = stack.GetHashCode();
                 // A stack seen for the first time (scene opened, scripts reloaded) is taken to be up to date.
                 bool known = s_Fingerprints.TryGetValue(id, out int old);
                 s_Fingerprints[id] = print;
@@ -114,7 +114,7 @@ public static class TerrainStackCompositor
     public static void Rebuild(TerrainStack stack)
     {
         if (stack == null) return;
-        s_Fingerprints[stack.GetInstanceID()] = Fingerprint(stack);
+        s_Fingerprints[stack.GetHashCode()] = Fingerprint(stack);
         Composite(stack, true);
     }
 
@@ -125,20 +125,20 @@ public static class TerrainStackCompositor
         foreach (Terrain terrain in stack.terrains)
         {
             if (terrain == null || terrain.terrainData == null) continue;
-            hash.Add(terrain.GetInstanceID());
+            hash.Add(terrain.GetHashCode());
             hash.Add(terrain.transform.position);
             hash.Add(terrain.terrainData.size);
             hash.Add(terrain.terrainData.heightmapResolution);
             hash.Add(terrain.terrainData.alphamapResolution);
         }
-        hash.Add(stack.water != null ? stack.water.GetInstanceID() : 0);
+        hash.Add(stack.water != null ? stack.water.GetHashCode() : 0);
         if (stack.water != null) hash.Add(stack.water.transform.position.y); // moving the water re-bakes its depth
-        hash.Add(stack.baseLayer != null ? stack.baseLayer.GetInstanceID() : 0);
+        hash.Add(stack.baseLayer != null ? stack.baseLayer.GetHashCode() : 0);
         stack.GetTextureStamps(s_TextureStamps);
         foreach (TextureStamp stamp in s_TextureStamps)
         {
-            hash.Add(stamp.GetInstanceID());
-            hash.Add(stamp.layer.GetInstanceID());
+            hash.Add(stamp.GetHashCode());
+            hash.Add(stamp.layer.GetHashCode());
             hash.Add(stamp.EffectiveWeight);
             TextureStamp.Area area = stamp.EffectiveArea;
             hash.Add((int)area);
@@ -163,10 +163,10 @@ public static class TerrainStackCompositor
         hash.Add(stack.GetComponentInChildren<TreeScatter>(true) != null);
         foreach (TreeScatter sc in s_Scatters)
         {
-            hash.Add(sc.GetInstanceID());
+            hash.Add(sc.GetHashCode());
             foreach (TreeScatter.Item item in sc.items)
             {
-                hash.Add(item.prefab != null ? item.prefab.GetInstanceID() : 0);
+                hash.Add(item.prefab != null ? item.prefab.GetHashCode() : 0);
                 hash.Add(item.weight);
                 hash.Add(item.scale);
             }
@@ -179,7 +179,7 @@ public static class TerrainStackCompositor
             hash.Add(sc.slopeFilter); hash.Add(sc.slopeRange); hash.Add(sc.slopeSmoothing);
             hash.Add(sc.noise); hash.Add(sc.noiseScale); hash.Add(sc.noiseAmount);
             hash.Add((int)sc.textureFilter); hash.Add(sc.layerThreshold); hash.Add(sc.avoidWater);
-            foreach (TerrainLayer l in sc.layers) hash.Add(l != null ? l.GetInstanceID() : 0);
+            foreach (TerrainLayer l in sc.layers) hash.Add(l != null ? l.GetHashCode() : 0);
         }
         // Detail scatters (grass): any change rewrites the detail layers (TerrainStackDetails, at the end of the tree pass).
         stack.GetDetailScatters(s_Details);
@@ -188,8 +188,8 @@ public static class TerrainStackCompositor
         hash.Add(stack.detailDistance); hash.Add(stack.detailResolution);
         foreach (DetailScatter d in s_Details)
         {
-            hash.Add(d.GetInstanceID());
-            hash.Add(d.prefab != null ? d.prefab.GetInstanceID() : 0);
+            hash.Add(d.GetHashCode());
+            hash.Add(d.prefab != null ? d.prefab.GetHashCode() : 0);
             hash.Add(d.amount); hash.Add(d.density); hash.Add(d.width); hash.Add(d.height); hash.Add(d.noiseSpread); hash.Add(d.alignToGround);
             hash.Add(d.seed); hash.Add((int)d.area);
             if (d.area != TextureStamp.Area.Everywhere) { hash.Add(d.Footprint); hash.Add(d.falloffRange); }
@@ -199,19 +199,19 @@ public static class TerrainStackCompositor
             hash.Add(d.slopeFilter); hash.Add(d.slopeRange); hash.Add(d.slopeSmoothing);
             hash.Add(d.noise); hash.Add(d.noiseScale); hash.Add(d.noiseAmount);
             hash.Add((int)d.textureFilter); hash.Add(d.layerThreshold); hash.Add(d.avoidWater);
-            foreach (TerrainLayer l in d.layers) hash.Add(l != null ? l.GetInstanceID() : 0);
+            foreach (TerrainLayer l in d.layers) hash.Add(l != null ? l.GetHashCode() : 0);
         }
         stack.GetPaths(s_Paths);
-        foreach (PathStamp path in s_Paths) { hash.Add(path.GetInstanceID()); hash.Add(path.Fingerprint()); }
+        foreach (PathStamp path in s_Paths) { hash.Add(path.GetHashCode()); hash.Add(path.Fingerprint()); }
         stack.GetStamps(s_Stamps);
         foreach (HeightStamp stamp in s_Stamps)
         {
             Transform t = stamp.transform;
-            hash.Add(stamp.GetInstanceID());
+            hash.Add(stamp.GetHashCode());
             hash.Add(t.position);
             hash.Add(t.eulerAngles.y);
             hash.Add(t.lossyScale);
-            hash.Add(stamp.heightmap != null ? stamp.heightmap.GetInstanceID() : 0);
+            hash.Add(stamp.heightmap != null ? stamp.heightmap.GetHashCode() : 0);
             hash.Add((int)stamp.mode);
             hash.Add(stamp.opacity);
             hash.Add(stamp.invert);
@@ -226,7 +226,7 @@ public static class TerrainStackCompositor
             if (stamp.keepSpacing) { hash.Add(stamp.spacing); hash.Add(stamp.spacingFade); }
             if (stamp is SculptStamp sculpt)
             {
-                hash.Add(sculpt.sculpt != null ? sculpt.sculpt.GetInstanceID() : 0);
+                hash.Add(sculpt.sculpt != null ? sculpt.sculpt.GetHashCode() : 0);
                 hash.Add(sculpt.revision);
             }
             if (stamp is NoiseStamp noiseStamp) noiseStamp.noise.AddTo(ref hash);
@@ -242,7 +242,7 @@ public static class TerrainStackCompositor
 
     /// <summary>Whether the terrain shows what the stack makes now (nothing changed since the last rebuild).</summary>
     public static bool IsCurrent(TerrainStack stack) =>
-        stack != null && s_Fingerprints.TryGetValue(stack.GetInstanceID(), out int print) && print == Fingerprint(stack);
+        stack != null && s_Fingerprints.TryGetValue(stack.GetHashCode(), out int print) && print == Fingerprint(stack);
 
     /// <summary>
     /// What the stack makes for one terrain, as 0..1 of its height in a temporary float render texture the size of its
@@ -417,7 +417,7 @@ public static class TerrainStackCompositor
     /// <summary>Keep a copy of the distance field a Keep spacing stamp was built with, for its overlay; null drops it.</summary>
     private static void KeepSpacingField(HeightStamp stamp, Terrain terrain, RenderTexture field)
     {
-        var key = (stamp.GetInstanceID(), terrain.GetInstanceID());
+        var key = (stamp.GetHashCode(), terrain.GetHashCode());
         s_SpacingFields.TryGetValue(key, out RenderTexture kept);
         if (field == null)
         {
@@ -440,7 +440,7 @@ public static class TerrainStackCompositor
     /// texel) a Keep spacing stamp was last built with on a terrain; null if it keeps no spacing there.
     /// </summary>
     public static RenderTexture SpacingField(HeightStamp stamp, Terrain terrain) =>
-        stamp != null && terrain != null && stamp.keepSpacing && s_SpacingFields.TryGetValue((stamp.GetInstanceID(), terrain.GetInstanceID()), out RenderTexture rt) ? rt : null;
+        stamp != null && terrain != null && stamp.keepSpacing && s_SpacingFields.TryGetValue((stamp.GetHashCode(), terrain.GetHashCode()), out RenderTexture rt) ? rt : null;
 
     /// <summary>
     /// A noise onto a material that includes TerrainStackNoise.cginc. <paramref name="footprint"/> (footprint to world,

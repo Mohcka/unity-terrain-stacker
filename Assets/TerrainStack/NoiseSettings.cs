@@ -85,7 +85,7 @@ public class NoiseSettings
     {
         hash.Add((int)type); hash.Add((int)space); hash.Add(size); hash.Add(amplitude); hash.Add(balance);
         hash.Add(offset); hash.Add(seed); hash.Add(octaves); hash.Add(lacunarity); hash.Add(gain); hash.Add(jitter);
-        hash.Add(texture != null ? texture.GetInstanceID() : 0);
+        hash.Add(texture != null ? texture.GetHashCode() : 0);
         hash.Add(scaleWithStamp); hash.Add(scaleReference);
     }
 
